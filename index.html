@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>政治经济学 · 互动记忆</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:#f4f6f8;color:#161d26;font-size:16px;line-height:1.65;
+    padding-bottom:40px;
+  }
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);border-bottom:1px solid #e4e8ee;backdrop-filter:blur(12px)}
+  .hd{max-width:680px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:10px;min-height:52px}
+  .hd .back{background:none;border:none;font-size:22px;line-height:1;padding:4px 6px 4px 0;color:#334155;cursor:pointer}
+  .hd .ttl{font-size:15px;font-weight:600;letter-spacing:.02em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hd .cnt{font-size:13px;color:#64748b;font-variant-numeric:tabular-nums}
+  .bar{height:3px;background:#e8ecf2}
+  .bar > i{display:block;height:100%;width:0;background:#0f766e;transition:width .25s ease}
+  main{max-width:680px;margin:0 auto;padding:18px 16px 0}
+
+  .hero{background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.12);margin-bottom:14px}
+  .hero h1{margin:0 0 6px;font-size:21px;font-weight:700;letter-spacing:-.01em}
+  .hero p{margin:0;font-size:14px;color:#5b6777;line-height:1.7}
+  .ringrow{display:flex;align-items:center;gap:16px;margin-top:18px}
+  .ring{width:64px;height:64px;flex:0 0 64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#0f766e;background:conic-gradient(#0f766e 0deg,#e6eaef 0deg);position:relative}
+  .ring::after{content:"";position:absolute;inset:7px;background:#fff;border-radius:50%}
+  .ring span{position:relative;z-index:1;font-variant-numeric:tabular-nums}
+  .ringtxt{display:flex;flex-direction:column;gap:2px}
+  .ringtxt b{font-size:15px;font-weight:600}
+  .ringtxt em{font-style:normal;font-size:13px;color:#7b8798}
+
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer;text-align:center;transition:transform .08s ease,filter .15s ease}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:#0f766e;color:#fff;box-shadow:0 6px 16px -8px rgba(15,118,110,.8)}
+  .btn-ghost{background:#fff;color:#334155;border:1px solid #dfe4ea}
+  .btn-line{background:#fff;color:#0f766e;border:1px solid #bfd8d3}
+  .btn-sm{padding:11px 14px;font-size:14px;border-radius:12px}
+  .mt10{margin-top:10px}
+
+  .tiercard{background:#fff;border-radius:16px;padding:16px 16px 14px;margin-bottom:10px;border:1px solid #e9edf2;display:flex;align-items:center;gap:14px;cursor:pointer;transition:border-color .15s}
+  .tiercard:active{border-color:#c7d2dd}
+  .tierbadge{flex:0 0 auto;min-width:62px;text-align:center;border-radius:10px;padding:8px 6px;font-size:13px;font-weight:700;letter-spacing:.06em}
+  .t1{background:#fdf3e3;color:#b45309}
+  .t2{background:#e7f5f2;color:#0f766e}
+  .t3{background:#eef1f5;color:#5b6777}
+  .tierinfo{flex:1;min-width:0}
+  .tierinfo b{display:block;font-size:15px;font-weight:600;margin-bottom:2px}
+  .tierinfo em{font-style:normal;font-size:13px;color:#7b8798}
+  .tierprog{font-size:13px;color:#94a3b8;font-variant-numeric:tabular-nums;flex:0 0 auto}
+
+  .sec-t{font-size:13px;font-weight:600;color:#8492a3;letter-spacing:.06em;margin:22px 4px 9px}
+
+  /* 卡片 */
+  .card{background:#fff;border-radius:18px;padding:22px 20px 20px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px -16px rgba(16,24,40,.16);min-height:340px;display:flex;flex-direction:column}
+  .meta{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;letter-spacing:.02em}
+  .chip.ch{background:#eef2f7;color:#4a5a6b}
+  .chip.s3{background:#fdf3e3;color:#b45309}
+  .chip.s2{background:#e7f5f2;color:#0f766e}
+  .chip.s1{background:#eef1f5;color:#5b6777}
+  .cue{font-size:21px;font-weight:700;line-height:1.45;margin:0 0 10px;letter-spacing:-.01em}
+  .hint{font-size:14px;color:#67748a;margin:0 0 4px;line-height:1.7}
+  .ask{margin-top:16px;font-size:13px;color:#94a3b8;border-left:3px solid #e2e8f0;padding-left:10px;line-height:1.7}
+  .spacer{flex:1}
+  .pts{margin:18px 0 0;padding:0;list-style:none}
+  .pts li{display:flex;gap:10px;padding:9px 0;border-top:1px dashed #eef1f5;font-size:15.5px;line-height:1.7;animation:fin .28s ease both}
+  .pts li:first-child{border-top:none}
+  .pts li i{flex:0 0 auto;width:20px;height:20px;margin-top:3px;border-radius:6px;background:#eef2f7;color:#5b6777;font-style:normal;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .pts li b{font-weight:600;color:#0f172a}
+  @keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .grade{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:18px}
+  .gbtn{border:none;border-radius:13px;padding:14px 6px;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;line-height:1.35}
+  .g1{background:#e7f5f2;color:#0b5d56}
+  .g2{background:#fdf3e3;color:#9a4a08}
+  .g3{background:#fdeaea;color:#a83232}
+  .gbtn span{display:block;font-size:11.5px;font-weight:400;opacity:.72;margin-top:2px}
+
+  /* 列表 */
+  details{background:#fff;border-radius:14px;margin-bottom:8px;border:1px solid #e9edf2;overflow:hidden}
+  details summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+  details summary::-webkit-details-marker{display:none}
+  details summary .dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#cbd5e1}
+  details summary .dot.ok{background:#0f766e}
+  details summary .dot.mid{background:#e0a03c}
+  details summary .st{margin-left:auto;flex:0 0 auto;font-size:12px;color:#b45309;letter-spacing:.05em}
+  details .body{padding:0 16px 16px;font-size:15px;line-height:1.75;color:#2b3543}
+  details .body ol{margin:0;padding-left:20px}
+  details .body li{margin:5px 0}
+
+  .done{background:#fff;border-radius:18px;padding:26px 20px;text-align:center;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px -16px rgba(16,24,40,.16)}
+  .done h2{margin:0 0 6px;font-size:20px}
+  .done p{margin:0 0 18px;font-size:14px;color:#67748a}
+  .statrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}
+  .stat{background:#f7f9fb;border-radius:12px;padding:12px 6px}
+  .stat b{display:block;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+  .stat em{font-style:normal;font-size:12px;color:#8492a3}
+  .misslist{text-align:left;background:#fdf8f2;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px;line-height:1.7;color:#7a5a2e}
+  .misslist b{display:block;margin-bottom:4px;color:#8a5a12;font-size:13px}
+  footer{max-width:680px;margin:26px auto 0;padding:0 16px;text-align:center;font-size:12px;color:#a3adbb;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <button class="back" id="btnBack" style="display:none" aria-label="返回">‹</button>
+    <div class="ttl" id="ttl">政治经济学 · 互动记忆</div>
+    <div class="cnt" id="cnt"></div>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+</header>
+
+<main id="app"></main>
+
+<footer id="foot">星标越高越重要　·　进度自动存在本机浏览器</footer>
+
+<script>
+/* ============ 数据 ============ */
+const DATA = [
+/* ---- 第一梯队 ---- */
+{tier:1,ch:"第5章",t:"资本总公式及其矛盾",q:"G—W—G′ 是什么？它和 W—G—W 有三处什么区别？矛盾出在哪、靠什么破？",pts:[
+"公式：G—W—G′，其中 G′＝G＋△G，△G 就是剩余价值",
+"三处区别：①形式不同；②目的和内容不同（一个是取得使用价值，一个是价值增殖）；③界限不同（前者有终点，后者没有）",
+"矛盾：等价交换不产生剩余价值，不等价交换也不产生，可增殖确实发生了",
+"解决的前提：剩余价值不能从流通中产生，又不能离开流通",
+"解决的关键：劳动力成为商品——它的使用价值能创造出比自身价值更大的价值"
+]},
+{tier:1,ch:"第5章",t:"劳动力成为商品的两个条件与二重性",q:"为什么必须有两个条件？劳动力的价值由什么决定？它的使用价值有什么特别？",pts:[
+"两个条件：①人身自由，能支配自己的劳动力；②一无所有，只能靠出卖劳动力为生",
+"价值：由维持、发展、延续劳动力所必需的生活资料的价值决定，含历史和道德的因素",
+"使用价值：就是劳动，能创造出比自身价值更大的价值",
+"剩余价值的秘密就在这里：劳动力的价值 ≠ 使用它创造的价值，后者大于前者"
+]},
+{tier:1,ch:"第5章",t:"价值增殖过程",q:"它和一般价值形成过程的区别是什么？拿工人的一天举例。",pts:[
+"定义：超过一定点而延长了的价值形成过程",
+"举例：劳动力日价值 10 元，工人 4 小时就能造出来；资本家让他干 8 小时",
+"多出来的那 4 小时白干的部分，就是剩余价值",
+"这个例子要能顺口讲出来，论述题和简答题都靠它撑血肉"
+]},
+{tier:1,ch:"第5章",t:"不变资本与可变资本",q:"按什么划分？各自特点？这个划分有什么意义（两条）？",pts:[
+"划分标准：在剩余价值生产中的作用不同",
+"不变资本：投在生产资料上，价值只是转移，量不变",
+"可变资本：投在劳动力上，会带来价值增殖",
+"意义一：证明剩余价值不是全部资本带来的，只是可变资本带来的，从而揭示剥削的真正来源",
+"意义二：为资本有机构成、利润率、平均利润、地租这一整套理论打底"
+]},
+{tier:1,ch:"第5章",t:"剩余价值率与剩余价值量",q:"m′ 有几种写法？M 怎么算？",pts:[
+"m′ ＝ m/v",
+"也可以写成：剩余劳动时间 ÷ 必要劳动时间，或 剩余劳动 ÷ 必要劳动",
+"M ＝ m′·V（剩余价值率乘可变资本总量）",
+"三种写法一个意思：一个劳动日里多少时间补偿自己、多少时间白给资本家干"
+]},
+{tier:1,ch:"第5章",t:"绝对、相对、超额剩余价值",q:"三种怎么区分？相对剩余价值是怎么形成的？三者什么关系？",pts:[
+"绝对剩余价值：必要劳动时间不变，靠绝对延长工作日",
+"相对剩余价值：工作日不变，靠缩短必要劳动时间、相对延长剩余劳动时间",
+"超额剩余价值：商品的个别价值低于社会价值的差额",
+"相对剩余价值的形成：个别企业先改进技术得超额 → 全行业跟上后超额消失、劳动力价值下降 → 相对剩余价值就生产出来了",
+"关系：绝对剩余价值生产是一般基础和起点，相对剩余价值生产中又包含着绝对剩余价值的因素（提高劳动强度）"
+]},
+{tier:1,ch:"第5章",t:"剩余价值规律",q:"它是什么地位？决定什么？为什么论述题总落在它上面？",pts:[
+"它是资本主义的基本经济规律",
+"决定这种生产方式的一切主要方面和主要过程：生产是为了它，流通是实现它，分配是瓜分它，消费也从属于它",
+"也决定这种生产方式的产生、发展和灭亡",
+"论述第一题（剩余价值规律与利润率平均化）的落脚点就是它"
+]},
+{tier:1,ch:"第5章",t:"资本积累的实质与所有权规律的转化",q:"积累的实质一句话是什么？为什么说它形式上仍是等价交换？",pts:[
+"实质：剩余价值资本化",
+"也就是：资本家不断用无偿占有的他人劳动成果，去继续无偿占有更多的劳动",
+"前提仍然是劳动力成为商品",
+"形式上仍是等价交换，但劳动力一定时期的使用权一旦卖出，劳动创造的价值就归资本家",
+"于是商品生产所有权规律转化为资本主义占有规律：所有权对资本家是占有他人劳动的权力，对工人是无权占有自己产品的权力"
+]},
+{tier:1,ch:"第5章",t:"资本有机构成",q:"公式？为什么必然提高？它一个概念带出了哪三块内容？",pts:[
+"c : v，即由资本技术构成决定并反映其变化的价值构成",
+"必然提高：竞争逼着资本家不断采用新技术、提高劳动生产率",
+"一个概念带三块：相对过剩人口、平均利润率趋向下降、生产资料优先增长",
+"这三块都是简答和论述的常客，抓住这条线能省很多死记"
+]},
+{tier:1,ch:"第5章",t:"资本积聚与资本集中",q:"两者区别有几条？分别是什么？联系是什么？",pts:[
+"积聚：个别资本靠剩余价值资本化增大总额",
+"集中：把已有的小资本合并成大资本",
+"区别①：积聚同时增大社会总资本，集中不增大",
+"区别②：积聚受原有资本量、剩余价值绝对量、积累与消费比例的限制，集中不受这些限制",
+"区别③：积聚慢，集中快",
+"区别④：积聚体现资本家与工人的关系，集中体现资本家之间的竞争关系",
+"联系：互相促进。这条几乎每年都出简答，四条区别要能一口气说完"
+]},
+{tier:1,ch:"第5章",t:"相对过剩人口",q:"它是怎么形成的（供需两头）？为什么说它既是产物又是条件？三种形态？",pts:[
+"需求端：有机构成提高，资本对劳动力的需求相对减少，甚至绝对减少",
+"供给端：技术进步让女工童工进厂、农民和手工业者破产、中小资本家破产，劳动力供给反而增加",
+"两头一挤，就形成相对过剩人口",
+"它既是资本主义生产方式的产物，又是其存在和发展的条件（产业后备军）",
+"三种形态：流动的、潜在的、停滞的"
+]},
+{tier:1,ch:"第5章",t:"资本积累的一般规律与贫困化",q:"两极是什么？贫困化有哪四种表现？",pts:[
+"规律：一极是资本家手中财富的积累，一极是无产阶级贫困的积累",
+"表现①：在国民收入中的份额下降",
+"表现②：失业半失业使生活恶化",
+"表现③：实际工资时有下降",
+"表现④：大量人口在贫困线以下",
+"例卷第二道论述题（15分）考的就是这一条，别被“积累不重要”那句话误导"
+]},
+{tier:1,ch:"第6章",t:"再生产的核心问题与两大部类",q:"核心问题是什么？两个“补偿”分别指什么？社会总资本运动比个别资本多了哪三样？",pts:[
+"核心问题是实现问题",
+"价值补偿：产品卖得出去；实物替换：需要的生产资料和消费资料买得回来。两头都对上，再生产才能继续",
+"两大部类：第Ⅰ部类生产生产资料，第Ⅱ部类生产消费资料；社会总产品价值分为 c、v、m",
+"比个别资本运动多三样：包括剩余价值的实现、包括个人消费、包括不形成资本的一般商品流通"
+]},
+{tier:1,ch:"第6章",t:"再生产的三个条件（计算题的命根）",q:"简单再生产三个条件？扩大再生产的前提？扩大再生产三个条件？",pts:[
+"简单再生产：Ⅰ(v+m)＝Ⅱc（最核心）；Ⅰ(c+v+m)＝Ⅰc＋Ⅱc；Ⅱ(c+v+m)＝Ⅰ(v+m)＋Ⅱ(v+m)",
+"扩大再生产的前提：Ⅰ(v+m) ＞ Ⅱc",
+"扩大再生产三个条件：Ⅰ(v+Δv+m/x)＝Ⅱ(c+Δc)；Ⅰ(c+v+m)＝Ⅰ(c+Δc)＋Ⅱ(c+Δc)；Ⅱ(c+v+m)＝Ⅰ(v+Δv+m/x)＋Ⅱ(v+Δv+m/x)",
+"那 20 分计算的每一步，都是从这几条式子推出来的"
+]},
+{tier:1,ch:"第7章",t:"平均利润率的形成",q:"靠什么机制形成？公式？本质是什么？三个决定因素？",pts:[
+"形成机制：部门之间的竞争、资本在部门之间转移",
+"平均利润率 ＝ 剩余价值总额 ÷ 社会总资本",
+"本质：把社会总资本当作一个整体来看的利润率，形成过程就是不同部门资本家重新瓜分剩余价值",
+"决定因素三个：各部门利润率的高低、各部门有机构成的高低、社会总资本在各部门的分配比例"
+]},
+{tier:1,ch:"第7章",t:"生产价格，以及它是否否定价值规律",q:"公式？高低构成部门各是什么关系？为什么说没有否定价值规律？",pts:[
+"生产价格 ＝ 成本价格 ＋ 平均利润",
+"低构成部门：平均利润小于剩余价值，生产价格低于价值；高构成部门相反；中等构成部门大体相等",
+"没有否定：生产价格总额仍然等于价值总额",
+"变的只是作用形式：市场价格的中心由价值变成了生产价格"
+]},
+{tier:1,ch:"第3章",t:"价值规律的内容与三大作用",q:"内容两句话？三大作用？每个作用配一句缺陷？",pts:[
+"内容：商品的价值量由生产商品的社会必要劳动时间决定；交换以价值量为基础、实行等价交换",
+"它既是价值决定的规律，又是价值实现的规律",
+"作用①：自发调节生产资料和劳动力在各部门之间的分配——事后调节、有滞后、难免浪费",
+"作用②：刺激商品生产者改进技术、提高劳动生产率",
+"作用③：引起商品生产者两极分化，一定条件下导致资本主义雇佣劳动关系发展",
+"第3章就靠这一条吃饭"
+]},
+/* ---- 第二梯队 ---- */
+{tier:2,ch:"第1章",t:"商品二因素与劳动二重性",q:"两个因素各是什么属性？为什么说劳动二重性是“枢纽”？",pts:[
+"使用价值：自然属性，与社会形态无关，是交换价值的物质承担者",
+"价值：一般人类劳动的凝结，社会属性，历史范畴",
+"两者对立统一：要得到价值，就得让渡使用价值",
+"具体劳动创造使用价值，有永恒性；抽象劳动形成价值",
+"劳动二重性是理解政治经济学的枢纽：既是科学劳动价值论的基础，也是剩余价值学说的基础"
+]},
+{tier:2,ch:"第1章",t:"社会必要劳动时间",q:"两个限定条件是什么？最容易错的地方在哪？",pts:[
+"现有社会正常的生产条件下",
+"社会平均的劳动熟练程度和劳动强度下",
+"制造某种使用价值所需要的劳动时间",
+"最容易错的地方：是“现在”的条件——过去耗时长的产品，也只能按现在的价值量算"
+]},
+{tier:2,ch:"第1章",t:"劳动生产率与价值量的三条关系",q:"三条关系分别是什么方向？为什么价值总量不变？",pts:[
+"劳动生产率提高 → 社会必要劳动时间减少 → 单位商品价值量下降（成反比）",
+"同一劳动在同一时间内创造的价值总量不变",
+"因为劳动生产率是具体劳动的生产效率，它只改变使用价值量，不改变抽象劳动的量",
+"这三句几乎必出客观题"
+]},
+{tier:2,ch:"第2章",t:"价值形式的四个阶段",q:"四个阶段依次是什么？等价形式三个特点？",pts:[
+"简单的、个别的或偶然的价值形式 → 扩大的价值形式 → 一般的价值形式 → 货币形式",
+"后一阶段都在解决前一阶段的缺陷",
+"等价形式三个特点：使用价值成为价值的表现形式；具体劳动成为抽象劳动的表现形式；私人劳动直接表现为社会劳动的形式",
+"货币形式和一般价值形式没有本质区别，唯一变化是一般等价物固定由金银充当"
+]},
+{tier:2,ch:"第2章",t:"货币的本质与五个职能",q:"本质一句？五个职能？哪两个是基本职能？各要不要真实货币？",pts:[
+"本质：固定充当一般等价物的特殊商品",
+"价值尺度——可以是观念上的货币",
+"流通手段——必须是真实货币",
+"贮藏手段——必须是足值的贵金属",
+"支付手段——清偿欠款",
+"世界货币——只能是金银",
+"价值尺度和流通手段是两个基本职能，其余三个随商品经济发展依次出现"
+]},
+{tier:2,ch:"第5章",t:"工资的本质与两种形式",q:"本质是什么（注意不是什么）？计时与计件各怎么算？",pts:[
+"本质：劳动力价值或价格的转化形式，不是劳动的价格（劳动是价值的源泉，本身没有价值、不是商品）",
+"计时工资：劳动价格 ＝ 劳动力日价值 ÷ 劳动日时数",
+"计件工资：计件单价 ＝ 日工资额 ÷ 日产品量，是计时工资的转化形式，更便于监督、更掩盖剥削",
+"还要能分：名义工资（货币额）、实际工资（能换回的生活资料）、相对工资（与资本家所得的相对量，可以下降）"
+]},
+{tier:2,ch:"第6章",t:"资本循环的三个阶段与三种形态",q:"三阶段各执行什么职能？三种循环形式各有什么片面性？",pts:[
+"购买阶段：货币资本，职能是买回劳动力和生产资料，为生产剩余价值做准备",
+"生产阶段：生产资本，职能是把两者结合，生产剩余价值",
+"售卖阶段：商品资本，职能是实现剩余价值、收回垫付资本",
+"三种循环形式各有片面性（货币资本循环显得增殖来自货币、生产资本循环显得为生产而生产、商品资本循环显得为需要而生产），必须统一起来看"
+]},
+{tier:2,ch:"第6章",t:"产业资本正常循环的两个条件",q:"两个条件分别是什么维度？",pts:[
+"空间上：三种职能形态同时并存",
+"时间上：三种形态不断继起",
+"缺任何一个，循环就会中断"
+]},
+{tier:2,ch:"第6章",t:"固定资本与流动资本",q:"按什么划分？和不变／可变资本的划分是什么关系？",pts:[
+"划分依据：价值周转方式不同",
+"固定资本：厂房机器设备，价值一部分一部分转移，一次垫付、逐年回收",
+"流动资本：原料燃料和劳动力，价值一次转移或加入，一次垫付、一次收回",
+"两者不是一回事：厂房机器＝固定资本＋不变资本；原料燃料＝流动资本＋不变资本；工资＝流动资本＋可变资本"
+]},
+{tier:2,ch:"第6章",t:"周转时间与周转次数",q:"周转时间由哪几段构成？n 的公式？",pts:[
+"周转时间 ＝ 生产时间（劳动时间＋自然力作用时间）＋ 流通时间（购买时间＋销售时间）",
+"n ＝ U / u，U 是一年，u 是周转一次所需时间",
+"固定资本占比越大，预付资本总周转越慢"
+]},
+{tier:2,ch:"第6章",t:"年剩余价值量与年剩余价值率",q:"两个公式？为什么周转越快年剩余价值率越高？",pts:[
+"M ＝ m′·V·n",
+"M′ ＝ M/V ＝ m′·n",
+"可变资本周转越快，实际发挥作用的可变资本越多，年剩余价值量和年剩余价值率就越高"
+]},
+{tier:2,ch:"第6章",t:"生产资料生产的较快增长",q:"哪两个“快于”？有没有前提限制？",pts:[
+"有机构成提高时，第Ⅰ部类的增长快于第Ⅱ部类",
+"第Ⅰ部类内部：制造生产资料的生产资料生产，又快于制造消费资料的生产资料生产",
+"但不能脱离消费资料生产孤立增长，归根到底它还是要为消费资料生产服务",
+"这三句同时是计算题第四问的标准答案"
+]},
+{tier:2,ch:"第7章",t:"成本价格",q:"公式？它和商品的实际费用差在哪？造成什么假象？",pts:[
+"K ＝ c ＋ v，是资本家实际耗费的资本",
+"商品的实际费用是 c＋v＋m，那是劳动的耗费；成本价格是资本的耗费",
+"它抹杀了不变资本与可变资本的区别",
+"造成两个假象：剩余价值像是全部资本带来的；剩余价值像是产生于流通"
+]},
+{tier:2,ch:"第7章",t:"剩余价值转化为利润、利润率",q:"什么时候转化？公式怎么变？p′ 和 m′ 差在哪？",pts:[
+"当剩余价值不被看作可变资本的产物，而被看作全部预付资本的产物时，就成了利润",
+"公式从 c＋v＋m 变成 k＋p",
+"p′ ＝ m/C ＝ m/(c+v)",
+"与 m′ 两处不同：量上不同（分母一个是全部资本、一个是可变资本）；体现的关系不同（一个表示盈利程度，一个表示剥削程度）"
+]},
+{tier:2,ch:"第7章",t:"影响利润率的四个因素",q:"四个因素，各自什么方向？",pts:[
+"剩余价值率——正比",
+"资本有机构成——反方向",
+"资本周转速度——正比",
+"节省不变资本——能减少预付资本从而提高利润率"
+]},
+{tier:2,ch:"第7章",t:"平均利润率趋向下降",q:"为什么下降？下降等于什么？阻碍因素有哪些？",pts:[
+"链条：有机构成提高 → 可变资本在总资本中比重下降 → 剩余价值总量与社会总资本的比率下降",
+"下降不等于剥削减轻，也不等于利润量减少（资本总量在增大，利润量通常还在增加）",
+"阻碍因素四个：剥削程度提高、生产资料价值降低、相对过剩人口的存在、对外贸易与对外投资"
+]},
+{tier:2,ch:"第7章",t:"商业资本与商业利润",q:"商业资本是什么的转化形式？利润从哪来、怎么实现？",pts:[
+"商业资本是从产业资本中分离出来、独立执行商品资本职能的转化形式，公式 G—W′—G′",
+"利润来源：产业工人创造的剩余价值的一部分",
+"实现方式：产业资本家按低于生产价格的价格批给商人，商人再按生产价格卖给消费者，差额就是商业利润",
+"自由竞争下，商业资本也要拿到平均利润"
+]},
+{tier:2,ch:"第7章",t:"借贷资本",q:"它是什么？来源有哪几项？三个特征？",pts:[
+"为取得利息而暂时贷给职能资本家使用的货币资本",
+"来源：尚未实物更新的固定资本折旧费、暂时闲置的流动资本、未达到一定数额的积累基金、食利者的货币和各阶层储蓄",
+"特征①：它是作为商品的资本",
+"特征②：它是财产资本或所有权资本，与职能资本对立",
+"特征③：有特殊的运动形式 G—G′（利息直接表现为货币的产物，剥削关系被完全掩盖）"
+]},
+{tier:2,ch:"第7章",t:"利息与利息率",q:"利息的本质？利息率的上下限？由什么决定？",pts:[
+"利息是剩余价值的一部分，是资本所有权的收益；企业利润是使用资本进行经营的结果",
+"两者本质相同，都是剩余价值的转化形式",
+"利息率 ＝ 一定时期的利息量 ÷ 借贷资本总量",
+"上下限：0 ＜ 利息率 ＜ 平均利润率",
+"决定因素：平均利润率的高低、借贷资本的供求状况（此外还有风险、期限、国家政策）"
+]},
+{tier:2,ch:"第7章",t:"虚拟资本、股票价格与创业利润",q:"虚拟资本的实质一句？两个公式？",pts:[
+"虚拟资本：以有价证券形式存在、能给持有者带来一定收入的资本形式，实质是收入的资本化",
+"它本身没有价值、也不是价值符号，不能在再生产中发挥资本职能，但持有它能占有一部分剩余价值",
+"股票价格 ＝ 股息 ÷ 利息率（与股息成正比，与利息率成反比）",
+"创业利润 ＝ 股票价格总额 － 实际资本总额"
+]},
+{tier:2,ch:"第7章",t:"级差地租",q:"条件、原因、源泉分别是什么？两种形态怎么分？",pts:[
+"它是超额利润的转化",
+"条件：土地自然条件（肥力和位置）的差异 ＋ 土地的有限性",
+"原因：土地经营权的垄断",
+"源泉：农业工人创造的剩余价值",
+"第一形态来自土地肥力和位置的差别；第二形态来自对同一块地连续追加投资",
+"第二形态在租约期内归农业资本家，租约期满后全部或部分归土地所有者，所以双方会争夺租期长短"
+]},
+{tier:2,ch:"第7章",t:"绝对地租",q:"原因是什么？条件是什么？",pts:[
+"原因：土地所有权的垄断——租种任何土地（包括最劣等地）都必须交租",
+"条件：农业资本有机构成低于社会平均构成，从而使农产品价值高于生产价格",
+"这个差额形成的超额利润，就转化为绝对地租",
+"注意和级差地租区分：级差地租的原因是经营权垄断，绝对地租的原因是所有权垄断"
+]},
+{tier:2,ch:"第8章",t:"经济危机的实质与根源",q:"实质是哪两个字？根源是什么？具体表现为哪两个矛盾？",pts:[
+"基本特征：生产过剩",
+"实质：相对过剩，即相对于劳动人民有支付能力的需求而言的过剩，不是绝对过剩",
+"根源：资本主义基本矛盾——生产社会化与资本主义私人占有制之间的矛盾",
+"表现①：个别企业内部生产的有组织性 与 整个社会生产的无政府状态 之间的矛盾",
+"表现②：生产无限扩大的趋势 与 劳动人民有支付能力的需求相对缩小 之间的矛盾"
+]},
+{tier:2,ch:"第8章",t:"危机的周期性与固定资本更新",q:"四个阶段？为什么说固定资本更新是物质基础（两层）？",pts:[
+"四阶段：危机、萧条、复苏、高涨，危机是决定性阶段",
+"一层：大规模更新带动第Ⅰ部类复苏，进而带动第Ⅱ部类，把经济从萧条推向高涨",
+"二层：更新又提高了资本积累水平和有机构成，为下一次生产过剩埋下条件",
+"所以固定资本更新既是走出危机的物质基础，又是产生下一次危机的物质基础"
+]},
+/* ---- 第三梯队 ---- */
+{tier:3,ch:"导论",t:"导论四组概念",q:"研究对象、出发点、再生产四环节、经济规律、研究方法，各是什么？",pts:[
+"研究对象：生产关系即经济关系，但要放在与生产力、上层建筑的相互关系中研究",
+"出发点：物质资料的生产；进行生产的三个简单要素是劳动者、劳动对象、劳动资料",
+"再生产四环节：生产、分配、交换、消费，生产决定其余三者",
+"经济规律：内在的、本质的、必然的联系；分共有、几个社会共有、某个社会特有三类，有客观性但可被认识和利用",
+"研究方法：唯物辩证法是基本方法，另有逻辑与历史一致的方法、科学抽象法（研究从具体到抽象，叙述从抽象到具体）、定性定量分析"
+]},
+{tier:3,ch:"第1章",t:"商品经济产生的条件与特征",q:"两个条件、三个特征？",pts:[
+"两个条件：社会分工；分工者之间存在独立的经济利益",
+"三个特征：竞争性、开放性、自主性和平等性"
+]},
+{tier:3,ch:"第1章",t:"简单商品经济的基本矛盾",q:"是什么矛盾？到资本主义发展成什么？",pts:[
+"私人劳动与社会劳动的矛盾",
+"由生产资料私有制和社会分工决定，通过商品交换来解决",
+"到资本主义社会，发展为生产社会化与资本主义私人占有之间的矛盾"
+]},
+{tier:3,ch:"第1章",t:"简单劳动与复杂劳动",q:"以谁为尺度？怎么换算？",pts:[
+"商品交换以简单劳动为衡量单位",
+"复杂劳动要还原为多倍的简单劳动",
+"这种换算由社会过程决定，不是谁规定的"
+]},
+{tier:3,ch:"第1章",t:"对劳动价值论认识的深化",q:"当代三个变化？四种对立观点各错在哪？",pts:[
+"三个变化：脑力劳动比重上升；非物质生产领域劳动的重要性上升；参与价值创造的劳动范围被拓宽",
+"生产费用论——循环论证",
+"要素价值论——混淆了物化劳动与活劳动、要素本身与要素所有权",
+"自动化生产创造价值论——把机器当成了价值创造主体",
+"知识价值论——忽视知识本身不能直接创造新价值，必须通过活劳动才能表现出来"
+]},
+{tier:3,ch:"第2章",t:"价格与货币流通规律",q:"价格的两重含义？货币必要量公式？纸币规律？货币层次？",pts:[
+"价格是商品价值的货币表现，也是商品价值与货币价值的比率，所以会随两头变化",
+"货币必要量 ＝ 待售商品价格总额 ÷ 同一单位货币流通的平均速度（加入支付手段后要减赊售、加到期支付、减互相抵消）",
+"纸币：单位纸币的价值 ＝ 货币必要量 ÷ 纸币发行量；发行过多则贬值、物价上涨",
+"货币层次 M0（流通中现金）、M1（＋单位活期存款）、M2（＋准货币），划分依据是流动性"
+]},
+{tier:3,ch:"第6章",t:"固定资本损耗与预付资本总周转",q:"两种损耗的来源？折旧率？总周转公式？",pts:[
+"有形损耗：来自使用和自然力的作用",
+"无形损耗：来自劳动生产率提高使原设备贬值，或新机器出现使原设备相对贬值",
+"折旧率 ＝ 折旧费 ÷ 原始价值",
+"预付资本总周转 ＝（一年内固定资本周转价值 ＋ 流动资本周转价值）÷ 预付资本总额"
+]},
+{tier:3,ch:"第7章",t:"流通费用的两类",q:"各由什么引起？各从哪里补偿？",pts:[
+"生产性流通费用：由商品使用价值的运动引起（运输、保管、分类、包装），从价值增殖中得到补偿",
+"纯粹流通费用：由价值形式的变化引起（广告费、簿记费、商业雇员工资），从剩余价值中扣除来补偿"
+]},
+{tier:3,ch:"第7章",t:"商业信用与银行信用",q:"商业信用的三重局限？银行利润从哪来？",pts:[
+"商业信用：职能资本家之间用赊销商品的形式提供的信用，工具是期票和汇票",
+"三重局限：数量上的局限、资本归流速度的局限、商品流转方向的局限",
+"银行信用：银行以贷放货币资本的形式提供的信用，克服了规模和方向上的局限",
+"银行利润来自存贷利息差，源泉是剩余价值的一部分，水平相当于平均利润"
+]},
+{tier:3,ch:"第7章",t:"土地价格与地租的区别",q:"土地价格公式？上涨两个原因？和封建地租三条区别？",pts:[
+"土地价格 ＝ 地租 ÷ 利息率，实质是地租的资本化",
+"上涨原因：土地有限而需求增加；利润率下降带动利息率下降",
+"与封建地租三条区别：人身依附关系 vs 纯粹经济关系；包括全部剩余产品 vs 只是超过平均利润的部分；两个阶级的关系 vs 地主、农业资本家、农业工人三个阶级的关系",
+"地租不等于租金：租金还可能包含部分工资、部分平均利润和固定资本的折旧利息"
+]},
+{tier:3,ch:"第8章",t:"危机周期四类型与当代特点",q:"四种周期各多长、由什么引起？当代危机有哪些新特点？",pts:[
+"基钦周期：短周期，约 40 个月，库存投资引起",
+"朱格拉周期：中周期，约 9 年，固定投资引起",
+"库兹涅茨周期：中长周期，约 20 年，建筑投资引起",
+"康德拉季耶夫周期：长周期，约 50 年，技术进步与革新可能是主因",
+"当代新特点：物价下跌成偶然、同期性与非同期性交错、次数频繁周期缩短、冲击力相对减弱、产业危机演变为金融危机引发的经济危机、经济结构金融化虚拟化、信用链条延长放大危机"
+]}
+];
+
+DATA.forEach((d,i)=>d.id=i+1);
+
+/* ============ 存储 ============ */
+const KEY='pe_memory_v1';
+let store={items:{}};
+try{ const raw=localStorage.getItem(KEY); if(raw) store=JSON.parse(raw); }catch(e){ store={items:{}}; }
+if(!store.items) store.items={};
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+function lv(id){ const it=store.items[id]; return it? it.lv : 0; }
+function setLv(id,v){ store.items[id]={lv:v,ts:Date.now()}; save(); }
+
+/* ============ 工具 ============ */
+const $=id=>document.getElementById(id);
+const TIERNAME={1:'第一梯队',2:'第二梯队',3:'第三梯队'};
+const STAR={1:'★★★',2:'★★',3:'★'};
+function total(t){return DATA.filter(d=>d.tier===t).length}
+function mastered(t){return DATA.filter(d=>d.tier===t && lv(d.id)===2).length}
+function allMastered(){return DATA.filter(d=>lv(d.id)===2).length}
+
+/* ============ 会话 ============ */
+let S=null;
+function buildQueue(filter){
+  let arr = DATA.filter(filter);
+  arr.sort((a,b)=> a.tier-b.tier || a.id-b.id);
+  return arr.map(d=>d.id);
+}
+function startSession(filter,label){
+  const q=buildQueue(filter);
+  if(!q.length){ alert('这一组里没有待复习的条目了，去首页选别的吧。'); return; }
+  S={queue:q,pos:0,requeued:{},good:0,mid:0,bad:0,miss:[],revealed:0,label:label||'复习'};
+  location.hash='#/study';
+}
+
+/* ============ 视图 ============ */
+function setHead(title,count,progress){
+  $('ttl').textContent=title;
+  $('cnt').textContent=count||'';
+  $('barFill').style.width=(progress||0)+'%';
+  $('btnBack').style.display = (location.hash.indexOf('#/study')===0 || location.hash.indexOf('#/done')===0 || location.hash.indexOf('#/list')===0) ? 'block':'none';
+  $('foot').style.display = (location.hash.indexOf('#/study')===0)?'none':'block';
+}
+
+function renderHome(){
+  const pct=Math.round(allMastered()/DATA.length*100);
+  let h='';
+  h+='<div class="hero">';
+  h+='<h1>政治经济学 · 考前记忆</h1>';
+  h+='<p>先自己说一遍，再对答案，然后老实自评。说不上来的会自动排到队尾，这轮结束前再见一次。</p>';
+  h+='<div class="ringrow"><div class="ring" style="background:conic-gradient(#0f766e '+(pct*3.6)+'deg,#e6eaef 0deg)"><span>'+pct+'%</span></div>';
+  h+='<div class="ringtxt"><b>已掌握 '+allMastered()+' / '+DATA.length+' 条</b><em>按重要程度排，先啃三星的</em></div></div>';
+  h+='</div>';
+
+  const pending=DATA.filter(d=>lv(d.id)!==2).length;
+  h+='<button class="btn btn-primary" id="smart">继续复习 · 还有 '+pending+' 条没掌握</button>';
+
+  h+='<div class="sec-t">按梯队练</div>';
+  [1,2,3].forEach(t=>{
+    const m=mastered(t), tt=total(t);
+    h+='<div class="tiercard" data-tier="'+t+'">';
+    h+='<div class="tierbadge t'+t+'">'+STAR[t]+'</div>';
+    h+='<div class="tierinfo"><b>'+TIERNAME[t]+'</b><em>'+(t===1?'论述、简答、计算全靠它':(t===2?'名词解释和客观题主力':'认得就行，别花时间'))+'</em></div>';
+    h+='<div class="tierprog">'+m+'/'+tt+'</div>';
+    h+='</div>';
+  });
+
+  h+='<div class="sec-t">其它</div>';
+  h+='<button class="btn btn-ghost btn-sm" id="goList">看全部知识点清单</button>';
+  h+='<button class="btn btn-ghost btn-sm mt10" id="reset">清空进度，重新开始</button>';
+
+  $('app').innerHTML=h;
+  $('smart').onclick=()=>startSession(d=>lv(d.id)!==2,'智能复习');
+  document.querySelectorAll('.tiercard').forEach(el=>{
+    el.onclick=()=>{ const t=+el.dataset.tier; startSession(d=>d.tier===t,'第'+t+'梯队'); };
+  });
+  $('goList').onclick=()=>location.hash='#/list';
+  $('reset').onclick=()=>{ if(confirm('清空所有自评记录？')){ store={items:{}}; save(); renderHome(); } };
+  setHead('政治经济学 · 考前记忆','',pct);
+}
+
+function renderStudy(){
+  if(!S){ location.hash='#/home'; return; }
+  if(S.pos>=S.queue.length){ location.hash='#/done'; return; }
+  const id=S.queue[S.pos];
+  const d=DATA.find(x=>x.id===id);
+  S.revealed=0;
+
+  let h='<div class="card" id="card">';
+  h+='<div class="meta"><span class="chip ch">'+d.ch+'</span><span class="chip s'+d.tier+'">'+STAR[d.tier]+'</span></div>';
+  h+='<h2 class="cue">'+d.t+'</h2>';
+  h+='<p class="hint">'+d.q+'</p>';
+  h+='<div class="ask">合上书，先在脑子里过一遍。能说出三条以上就够了，说不出也没关系，点开对照一下。</div>';
+  h+='<div id="revealbox"></div>';
+  h+='<div class="spacer"></div>';
+  h+='<div id="actionbox"></div>';
+  h+='</div>';
+  $('app').innerHTML=h;
+  paintAction(false);
+  setHead(S.label,S.pos+' / '+S.queue.length,Math.round(S.pos/S.queue.length*100));
+}
+
+function paintAction(open){
+  const box=$('actionbox');
+  const rev=$('revealbox');
+  if(!open){
+    rev.innerHTML='';
+    box.innerHTML='<button class="btn btn-primary" id="showBtn">我讲完了，对答案</button>';
+    $('showBtn').onclick=()=>{ S.revealed=1; paintAction(true); };
+    return;
+  }
+  const id=S.queue[S.pos];
+  const d=DATA.find(x=>x.id===id);
+  let list='<ul class="pts">';
+  for(let i=0;i<S.revealed;i++){
+    list+='<li><i>'+(i+1)+'</i><span>'+d.pts[i]+'</span></li>';
+  }
+  list+='</ul>';
+  let bar='';
+  if(S.revealed<d.pts.length){
+    bar='<button class="btn btn-line btn-sm mt10" id="moreBtn">下一条要点（'+(d.pts.length-S.revealed)+' 条待揭示）</button>';
+  }
+  rev.innerHTML=list+bar;
+  if(S.revealed<d.pts.length){
+    $('moreBtn').onclick=()=>{ S.revealed++; paintAction(true); };
+    box.innerHTML='';
+  }else{
+    box.innerHTML='<div class="grade">'
+      +'<button class="gbtn g1" data-g="2">记住了<span>能讲清楚</span></button>'
+      +'<button class="gbtn g2" data-g="1">有点模糊<span>还得再看</span></button>'
+      +'<button class="gbtn g3" data-g="0">完全不会<span>从头再来</span></button>'
+      +'</div>';
+    box.querySelectorAll('.gbtn').forEach(b=>{
+      b.onclick=()=>grade(+b.dataset.g);
+    });
+    box.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+}
+
+function grade(g){
+  const id=S.queue[S.pos];
+  const d=DATA.find(x=>x.id===id);
+  if(g===2){ S.good++; setLv(id,2); }
+  else if(g===1){ S.mid++; if(lv(id)<1) setLv(id,1); }
+  else { S.bad++; setLv(id,0); }
+
+  if(g<2 && !S.requeued[id]){
+    S.requeued[id]=1;
+    S.queue.push(id);
+    if(S.miss.indexOf(d.t)<0) S.miss.push(d.t);
+  }
+  S.pos++;
+  if(S.pos>=S.queue.length){ location.hash='#/done'; }
+  else { renderStudy(); window.scrollTo({top:0,behavior:'instant'}); }
+}
+
+function renderDone(){
+  if(!S){ location.hash='#/home'; return; }
+  const totalAsked=S.good+S.mid+S.bad;
+  let h='<div class="done">';
+  h+='<h2>这一轮过完了</h2>';
+  h+='<p>自评 '+totalAsked+' 次，其中没记住的会留在队列里，下次优先出现。</p>';
+  h+='<div class="statrow">';
+  h+='<div class="stat"><b style="color:#0f766e">'+S.good+'</b><em>记住了</em></div>';
+  h+='<div class="stat"><b style="color:#b45309">'+S.mid+'</b><em>有点模糊</em></div>';
+  h+='<div class="stat"><b style="color:#a83232">'+S.bad+'</b><em>不会</em></div>';
+  h+='</div>';
+  if(S.miss.length){
+    h+='<div class="misslist"><b>这一轮没拿下的（明天先看这些）</b>'+S.miss.map((x,i)=>(i+1)+'. '+x).join('<br>')+'</div>';
+  }
+  h+='<button class="btn btn-primary" id="again">再练一遍没掌握的</button>';
+  h+='<button class="btn btn-ghost btn-sm mt10" id="home">回首页</button>';
+  h+='</div>';
+  $('app').innerHTML=h;
+  $('again').onclick=()=>startSession(d=>lv(d.id)!==2,'再练一遍');
+  $('home').onclick=()=>{ location.hash='#/home'; };
+  setHead('本轮结束','',100);
+}
+
+function renderList(){
+  let h='';
+  [1,2,3].forEach(t=>{
+    h+='<div class="sec-t">'+STAR[t]+'　'+TIERNAME[t]+'　'+mastered(t)+'/'+total(t)+'</div>';
+    DATA.filter(d=>d.tier===t).forEach(d=>{
+      const v=lv(d.id);
+      const cls=v===2?'ok':(v===1?'mid':'');
+      h+='<details><summary><span class="dot '+cls+'"></span><span>'+d.t+'</span><span class="st">'+d.ch+'</span></summary>';
+      h+='<div class="body"><p style="margin:0 0 8px;color:#67748a;font-size:14px">'+d.q+'</p><ol>';
+      d.pts.forEach(x=>{ h+='<li>'+x+'</li>'; });
+      h+='</ol></div></details>';
+    });
+  });
+  h+='<button class="btn btn-ghost btn-sm mt10" id="home2">回首页</button>';
+  $('app').innerHTML=h;
+  $('home2').onclick=()=>{ location.hash='#/home'; };
+  setHead('全部知识点','',Math.round(allMastered()/DATA.length*100));
+}
+
+/* ============ 路由 ============ */
+function route(){
+  const h=location.hash||'#/home';
+  if(h.indexOf('#/study')===0) renderStudy();
+  else if(h.indexOf('#/done')===0) renderDone();
+  else if(h.indexOf('#/list')===0) renderList();
+  else renderHome();
+  window.scrollTo(0,0);
+}
+$('btnBack').onclick=()=>{ location.hash='#/home'; };
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
