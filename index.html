@@ -184,44 +184,28 @@
   html[data-theme="dark"] .chip.ty{background:#1b2a44;color:#8fb3ea}
   html[data-theme="dark"] .chip.ty2{background:#2a2136;color:#c3a8ea}
 
-  /* ===== 章节视图（v3） ===== */
-  .chbadge{flex:0 0 auto;min-width:68px;text-align:center;border-radius:10px;padding:8px 6px;font-size:12px;font-weight:700;letter-spacing:.02em}
-  .chbadge.g1{background:#e7f5f2;color:#0f766e}
-  .chbadge.g2{background:#eef2f7;color:#4a5a6b}
-  .chbadge.g3{background:#fdf3e3;color:#b45309}
-  .chip.ty{background:#eef4ff;color:#31548c}
-  .chip.ty2{background:#f4eefc;color:#6b4fa0}
-  html[data-theme="dark"] .chbadge.g1{background:#10302e;color:#4fd1c5}
-  html[data-theme="dark"] .chbadge.g2{background:#232c3a;color:#a8b4c4}
-  html[data-theme="dark"] .chbadge.g3{background:#3a2a12;color:#f0b357}
-  html[data-theme="dark"] .chip.ty{background:#1b2a44;color:#8fb3ea}
-  html[data-theme="dark"] .chip.ty2{background:#2a2136;color:#c3a8ea}
-
-  /* ===== 章节视图（v3） ===== */
-  .chbadge{flex:0 0 auto;min-width:68px;text-align:center;border-radius:10px;padding:8px 6px;font-size:12px;font-weight:700;letter-spacing:.02em}
-  .chbadge.g1{background:#e7f5f2;color:#0f766e}
-  .chbadge.g2{background:#eef2f7;color:#4a5a6b}
-  .chbadge.g3{background:#fdf3e3;color:#b45309}
-  .chip.ty{background:#eef4ff;color:#31548c}
-  .chip.ty2{background:#f4eefc;color:#6b4fa0}
-  html[data-theme="dark"] .chbadge.g1{background:#10302e;color:#4fd1c5}
-  html[data-theme="dark"] .chbadge.g2{background:#232c3a;color:#a8b4c4}
-  html[data-theme="dark"] .chbadge.g3{background:#3a2a12;color:#f0b357}
-  html[data-theme="dark"] .chip.ty{background:#1b2a44;color:#8fb3ea}
-  html[data-theme="dark"] .chip.ty2{background:#2a2136;color:#c3a8ea}
-
-  /* ===== 章节视图（v3） ===== */
-  .chbadge{flex:0 0 auto;min-width:68px;text-align:center;border-radius:10px;padding:8px 6px;font-size:12px;font-weight:700;letter-spacing:.02em}
-  .chbadge.g1{background:#e7f5f2;color:#0f766e}
-  .chbadge.g2{background:#eef2f7;color:#4a5a6b}
-  .chbadge.g3{background:#fdf3e3;color:#b45309}
-  .chip.ty{background:#eef4ff;color:#31548c}
-  .chip.ty2{background:#f4eefc;color:#6b4fa0}
-  html[data-theme="dark"] .chbadge.g1{background:#10302e;color:#4fd1c5}
-  html[data-theme="dark"] .chbadge.g2{background:#232c3a;color:#a8b4c4}
-  html[data-theme="dark"] .chbadge.g3{background:#3a2a12;color:#f0b357}
-  html[data-theme="dark"] .chip.ty{background:#1b2a44;color:#8fb3ea}
-  html[data-theme="dark"] .chip.ty2{background:#2a2136;color:#c3a8ea}
+  /* ===== 模拟卷（v4） ===== */
+  .eqhead{padding:4px 2px 6px}
+  .eqhead h1{font-size:22px;margin:0 0 6px}
+  .eqsub{margin:0 0 8px;font-size:13px;color:#6b7280;letter-spacing:.02em}
+  .eqtip{margin:0;font-size:14px;line-height:1.7;color:#2b3543}
+  details.eq summary{align-items:flex-start;line-height:1.6}
+  details.eq summary span:last-child{flex:1}
+  .qno{flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:#eef2f7;color:#334155;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .ans{padding-top:12px}
+  .ans p{margin:0 0 9px}
+  .ans p:last-child{margin-bottom:0}
+  .ans ol{padding-left:20px;margin:0 0 9px}
+  .ans li{margin:4px 0}
+  .ans b{font-weight:700;color:#111c2b}
+  .kp{font-size:13.5px;line-height:1.7;color:#5b6675;border-left:3px solid #dde4ec;padding-left:9px;margin-top:10px}
+  .eqnote{margin-top:16px;font-size:13px;line-height:1.7;color:#6b7280;border-top:1px dashed #dfe6ee;padding-top:12px}
+  html[data-theme="dark"] .eqsub{color:#8b99a9}
+  html[data-theme="dark"] .eqtip{color:#c3cfdd}
+  html[data-theme="dark"] .qno{background:#232e3d;color:#b9c6d6}
+  html[data-theme="dark"] .ans b{color:#eef4fb}
+  html[data-theme="dark"] .kp{color:#8c9aab;border-left-color:#2a3747}
+  html[data-theme="dark"] .eqnote{color:#8b99a9;border-top-color:#26313f}
 </style>
 </head>
 <body>
@@ -319,6 +303,7 @@ const CH_META = {
 '第3章':{name:'价值规律',note:'一条规律管全章',g:'g2'},
 '第8章':{name:'资本主义经济危机',note:'实质、根源、周期性三条背完够用',g:'g3'}
 };
+const EXAM = {"title": "模拟卷 A", "sub": "闭卷 · 建议 90 分钟 · 满分 100 分", "tip": "先一口气做完再看答案。填空题只写关键词，名词解释三行以内，简答分 4—5 点，论述写满一页，计算题把每一步式子写出来。范围：导论＋第1、2、3、5、6、7、8章（第4章不考）。", "sections": [{"t": "一、填空题（每题 2 分，共 20 分）", "qs": [{"q": "商品是用来交换的劳动产品，它包含________和________两个因素。", "a": "<p><b>使用价值；价值。</b></p><p class='kp'>商品是使用价值与价值的统一体：有使用价值但不用于交换（如空气）不是商品；有使用价值而完全没有价值的劳动产品也不能成为商品。</p>"}, {"q": "生产商品的劳动二重性是指________和________。", "a": "<p><b>具体劳动；抽象劳动。</b></p><p class='kp'>具体劳动创造使用价值，是劳动的自然属性；抽象劳动形成价值，是劳动的社会属性、历史范畴。二者不是两次劳动，而是同一劳动的两个方面。</p>"}, {"q": "商品的价值量由生产商品所耗费的________决定。", "a": "<p><b>社会必要劳动时间。</b></p><p class='kp'>完整表述：在现有社会正常的生产条件下，在社会平均的劳动熟练程度和劳动强度下制造某种使用价值所需要的劳动时间。注意是“现在”的条件，不是过去的个别耗费。</p>"}, {"q": "剩余价值率可以用公式表示为 m′ ＝________。", "a": "<p><b>m / v</b>（也可写成：剩余劳动时间÷必要劳动时间，或 剩余劳动÷必要劳动）。</p><p class='kp'>剩余价值率衡量的是剥削程度；利润率 p′＝m/(c+v) 衡量的是全部预付资本的增殖程度，两者分子相同、分母不同。</p>"}, {"q": "资本有机构成是由资本技术构成决定并反映其技术构成变化的________。", "a": "<p><b>资本价值构成（c : v）。</b></p><p class='kp'>技术构成是生产资料与劳动力的比例；价值构成是不变资本与可变资本的比例。有机构成提高是相对过剩人口、平均利润率趋向下降、生产资料优先增长三条线的共同起点。</p>"}, {"q": "产业资本循环依次采取货币资本、________和商品资本三种职能形式。", "a": "<p><b>生产资本。</b></p><p class='kp'>三阶段：购买（货币资本，为生产剩余价值作准备）—生产（生产资本，生产剩余价值）—售卖（商品资本，实现剩余价值）。正常循环要求三种形态在空间上并存、在时间上继起。</p>"}, {"q": "社会总资本简单再生产最基本的实现条件是________。", "a": "<p><b>Ⅰ(v+m) ＝ Ⅱc。</b></p><p class='kp'>意思是第Ⅰ部类新创造的价值正好等于第Ⅱ部类需要补偿的不变资本。由此还可推出：Ⅰ(c+v+m)＝Ⅰc+Ⅱc；Ⅱ(c+v+m)＝Ⅰ(v+m)+Ⅱ(v+m)。</p>"}, {"q": "生产价格等于成本价格加________。", "a": "<p><b>平均利润。</b></p><p class='kp'>生产价格＝k＋p̄。价值转化为生产价格后，市场价格波动的中心由价值变为生产价格，但生产价格总额仍等于价值总额，所以并没有否定价值规律。</p>"}, {"q": "绝对地租产生的原因是________的垄断。", "a": "<p><b>土地所有权。</b></p><p class='kp'>条件（不是原因）是农业资本有机构成低于社会平均构成，农产品价值高于生产价格，差额形成的超额利润转化为绝对地租。对比记：级差地租的原因是土地经营权的垄断。</p>"}, {"q": "资本主义经济危机的实质是________。", "a": "<p><b>生产相对过剩</b>（相对于劳动人民有支付能力的需求而言的过剩，不是绝对过剩）。</p><p class='kp'>根源是资本主义基本矛盾：生产社会化与资本主义私人占有制之间的矛盾。表现为两个矛盾：个别企业生产有组织性与社会生产无政府状态；生产无限扩大趋势与有支付能力需求相对缩小。</p>"}]}, {"t": "二、名词解释（每题 3 分，共 15 分）", "qs": [{"q": "资本积累", "a": "<p><b>参考答案：</b>资本积累就是把剩余价值转化为资本，即剩余价值的资本化。</p><p>它的实质是资本家不断用无偿占有的他人劳动成果，去继续无偿占有更多的劳动；扩大再生产是它的表现形式。积累的源泉是剩余价值，前提仍然是劳动力成为商品。</p><p>随着积累进行，资本有机构成提高，形成相对过剩人口，并产生资本积累的一般规律。</p><p class='kp'>得分点：①剩余价值资本化（1分）②实质＝用无偿占有的劳动继续占有更多劳动（1分）③有机构成提高／相对过剩人口等后果（1分）。</p>"}, {"q": "相对剩余价值", "a": "<p><b>参考答案：</b>在工作日长度不变的条件下，通过缩短必要劳动时间、相应延长剩余劳动时间而生产的剩余价值。</p><p>它以整个社会劳动生产率的提高为条件——只有生活资料及其生产资料部门的劳动生产率普遍提高，劳动力价值才会下降，必要劳动时间才会缩短。</p><p>它在个别资本家追逐超额剩余价值的竞争中自发实现：个别企业先改进技术获得超额剩余价值，全行业跟上后超额消失、劳动力价值下降，相对剩余价值就生产出来了。</p><p class='kp'>得分点：①工作日不变、缩短必要劳动时间（1.5分）②以社会劳动生产率提高为条件（1分）③与超额剩余价值的关系（0.5分）。</p>"}, {"q": "资本周转", "a": "<p><b>参考答案：</b>产业资本周而复始、不断重复的循环过程就叫资本周转。</p><p>周转时间＝生产时间（劳动时间＋自然力作用时间）＋流通时间（购买时间＋销售时间）；周转次数 n ＝ U / u，U 为一年，u 为周转一次所需时间。</p><p>周转速度影响年剩余价值量和年剩余价值率：M＝m′·V·n，M′＝m′·n。加快周转可以节省预付资本、增加年剩余价值量、提高年剩余价值率。</p><p class='kp'>得分点：①周而复始的循环（1分）②周转时间构成或周转次数公式（1分）③与年剩余价值率的关系（1分）。</p>"}, {"q": "生产成本（成本价格）", "a": "<p><b>参考答案：</b>生产成本 K＝c＋v，是资本家在生产商品时实际耗费的资本部分。</p><p>商品的实际耗费是 c＋v＋m（劳动耗费），资本的耗费只是 c＋v，两者的差额就是剩余价值。所以生产成本掩盖了不变资本与可变资本的区别，也掩盖了两者在价值增殖中的不同作用，造成剩余价值像是全部资本带来的假象。</p><p>三点影响：①生产成本的补偿是资本主义再生产的条件；②它是资本家盈利或亏本的标志；③它的高低决定资本家在竞争中的胜败。</p><p class='kp'>得分点：①K＝c+v（1分）②掩盖 c 与 v 的区别（1分）③三点影响至少写出两点（1分）。</p>"}, {"q": "级差地租", "a": "<p><b>参考答案：</b>级差地租是租种不同等级土地的农业资本家向土地所有者缴纳的、由超额利润转化来的地租。</p><p>条件：土地自然条件（肥力和位置）的差别，加上土地的有限性；原因：土地经营权的垄断；源泉：农业工人创造的剩余价值。</p><p>两种形态：级差地租Ⅰ来自土地肥力和位置的差别；级差地租Ⅱ来自对同一块土地连续追加投资形成的不同生产率。Ⅱ在租约期内归农业资本家，租约期满后全部或部分归土地所有者，所以双方争夺租期长短。</p><p class='kp'>得分点：①超额利润的转化（1分）②条件、原因（1分）③两种形态的区分（1分）。</p>"}]}, {"t": "三、简答题（每题 5 分，共 15 分）", "qs": [{"q": "为什么说劳动二重性学说是理解马克思主义政治经济学的枢纽？", "a": "<ol><li>它揭示了价值的实体：具体劳动创造使用价值，抽象劳动形成价值，价值的实体是抽象劳动的凝结，不是具体劳动。这使劳动价值论成为科学。</li><li>它是价值量、价值形式、货币起源等理论的直接基础——价值量由社会必要劳动时间决定，价值形式的发展不过是抽象劳动的社会性如何表现出来的过程。</li><li>它是剩余价值学说的基础：正因为劳动分为具体劳动与抽象劳动，才能把资本划分为不变资本与可变资本，才能说明剩余价值只来自可变资本、来自抽象劳动，而不是全部资本带来的。</li><li>由此逐层展开资本积累、资本有机构成、平均利润、地租等全部理论。</li><li>一句话收尾：不懂劳动二重性，c 与 v 的划分讲不通，剩余价值的来源也就讲不通。</li></ol><p class='kp'>得分点：每点 1 分，答出 4 点即满分；必须有“价值实体”和“c/v 划分”这两点。</p>"}, {"q": "影响利润率高低的主要因素有哪些？", "a": "<ol><li>剩余价值率 m′：与利润率同方向变动。m′ 越高，同量资本带来的剩余价值越多。</li><li>资本有机构成 c:v：与利润率反方向变动。有机构成提高意味着同量资本雇用的工人减少，剩余价值相对减少。</li><li>资本周转速度：与利润率同方向变动。周转加快，同量可变资本在一年内多次发挥作用，年剩余价值率提高，年利润率也提高。</li><li>不变资本的节省：节省不变资本可以减少预付总资本，在剩余价值量不变时提高 p′（原料价格便宜也属这一类）。</li></ol><p>（如篇幅允许可补一句：p′＝m′·v/C，所以凡是改变 m′、v/C 和周转速度的因素都会改变利润率。）</p><p class='kp'>得分点：四条各 1 分，写对变动方向 1 分。</p>"}, {"q": "加快资本周转速度有什么意义？通过哪些途径加快？", "a": "<p><b>意义：</b></p><ol><li>节省预付资本：维持同样的生产规模，周转越快所需预付资本越少。</li><li>增加年剩余价值量：M＝m′·V·n，n 提高，M 增加。</li><li>提高年剩余价值率：M′＝m′·n，周转加快等于提高了剥削程度的表现。</li><li>还可以提高固定资本的利用率，加快新技术的采用。</li></ol><p><b>途径：</b></p><ol><li>缩短生产时间：改进技术、缩短劳动时间与自然力作用时间、减少生产资料储备。</li><li>缩短流通时间：改进运输与销售、加快产销衔接、减少流通环节。</li><li>合理安排固定资本与流动资本的比例，提高固定资本利用率、加快流动资本周转。</li></ol><p class='kp'>得分点：意义 3 分（三条各 1 分），途径 2 分（生产时间＋流通时间）。</p>"}]}, {"t": "四、论述题（每题 15 分，共 30 分）", "qs": [{"q": "试述剩余价值规律是资本主义的基本经济规律，并结合平均利润率的形成说明剩余价值是怎样在各部门资本家之间重新分配的。", "a": "<p><b>一、剩余价值规律的内容</b></p><p>剩余价值的生产是资本主义生产的直接目的和决定性动机，追逐剩余价值是资本主义生产的出发点和归宿。这就是剩余价值规律。</p><p><b>二、为什么说它是基本经济规律</b></p><ol><li>它决定资本主义生产的实质：资本主义生产的实质就是剩余价值生产，资本总公式 G—W—G′ 表明增殖是唯一目的。</li><li>它决定资本主义生产的一切主要方面和主要过程：生产是为了生产剩余价值，流通是为了实现剩余价值，分配是各剥削集团瓜分剩余价值（利润、利息、地租），消费也从属于剩余价值生产。</li><li>它决定资本主义生产方式的产生、发展和灭亡：追求剩余价值推动了生产力迅速发展（相对剩余价值生产、技术进步），同时加剧基本矛盾，导致经济危机，最终决定了它的历史过渡性。</li></ol><p><b>三、剩余价值如何在各部门之间重新分配</b></p><ol><li>剩余价值转化为利润：当 m 不被看作可变资本的产物而被看作全部预付资本的产物时，m 转化为 p，p′＝m/(c+v)。</li><li>部门之间的竞争与资本转移：利润率低的部门资本流出，高的部门资本流入，供求关系变化引起价格变动，直到各部门利润率趋于一致，形成平均利润率＝剩余价值总额÷社会总资本。</li><li>结果：等量资本获得等量利润。价值转化为生产价格＝成本价格＋平均利润。资本有机构成低的部门，平均利润小于本部门创造的剩余价值，生产价格低于价值；有机构成高的部门相反；中等构成的部门大体一致。</li><li>这并不否定价值规律：生产价格总额仍等于价值总额，平均利润总额仍等于剩余价值总额，改变的只是价值规律的作用形式——市场价格波动的中心由价值变为生产价格。</li></ol><p><b>四、结论</b></p><p>平均利润的形成不是剩余价值的重新创造，而是总剩余价值在各部门资本之间的再分配；商业利润、利息、地租也都是剩余价值的具体转化形式。所以分配关系从属于剩余价值规律，剩余价值规律仍然是支配资本主义全部经济活动的绝对规律。</p><p class='kp'>得分点：规律内容 3 分；三点论证 6 分；平均利润形成机制 4 分；生产价格与“不否定价值规律”2 分。结尾必须回到“剩余价值规律仍是支配力量”。</p>"}, {"q": "试述资本积累的一般规律，并结合相对过剩人口说明无产阶级贫困化的必然性。", "a": "<p><b>一、资本积累的实质</b></p><p>把剩余价值转化为资本，就是资本积累。其实质是资本家不断用无偿占有的他人劳动成果去继续无偿占有更多的劳动。形式上仍是等价交换，但劳动力使用权一经卖出，劳动创造的价值就归资本家，商品生产所有权规律由此转化为资本主义占有规律。</p><p><b>二、积累必然伴随相对过剩人口</b></p><p>积累过程中资本有机构成不断提高。需求端：资本对劳动力的需求相对减少，甚至绝对减少；供给端：技术进步使女工童工进厂、农民和手工业者破产、中小资本家破产，劳动力供给反而增加。两头一挤，形成相对过剩人口。它既是资本主义生产方式的产物，又是其存在和发展的条件（产业后备军），有流动的、潜在的、停滞的三种形态。</p><p><b>三、资本积累的一般规律</b></p><p>社会的财富即执行职能的资本越大，产业后备军越大，常备的过剩人口越多，他们的贫困同他们所受的劳动折磨成正比——一极是资本家手中财富的积累，另一极是无产阶级贫困的积累。</p><p><b>四、贫困化的表现</b></p><ol><li>无产阶级在国民收入中所占份额下降（相对贫困化）。</li><li>失业半失业使生活状况恶化。</li><li>实际工资时有下降，劳动强度提高。</li><li>大量人口生活在贫困线以下。</li></ol><p>要注意表述精确：贫困化首先是相对贫困化，是积累规律作用下的趋势，不等于生活水平时时绝对下降；但绝对贫困化的现象在危机和失业中确实存在。</p><p><b>五、结论</b></p><p>无产阶级贫困化的根源在于资本主义私有制和资本主义基本矛盾，它是资本积累的必然结果，只有改变生产关系才能根本解决。</p><p class='kp'>得分点：实质 3 分；相对过剩人口（供需两头＋既是产物又是条件）5 分；一般规律两极表述 3 分；贫困化四条 3 分；结论 1 分。</p>"}]}, {"t": "五、计算题（20 分）", "qs": [{"q": "某社会两大部类的资本构成和剩余价值率如下（单位：万元）：<br>Ⅰ部类：16000c ＋ 4000v，m′＝100%　　Ⅱ部类：6000c ＋ 3000v，m′＝100%<br>假定不变资本的价值在一年内全部转移到产品中去。<br>（1）计算两大部类当年产品价值总额，并判断能否进行扩大再生产，说明依据。（6 分）<br>（2）若Ⅰ部类积累率为 50%，追加资本的有机构成为 4:1，求Ⅰ部类的 Δc、Δv、m/x 以及 Ⅰ(v+Δv+m/x)。（6 分）<br>（3）为使两大部类保持平衡，求Ⅱ部类的 Δc、Δv 和积累量（Ⅱ部类追加资本有机构成 2:1）。（6 分）<br>（4）写出下一年两大部类的资本构成及社会总产品价值。（2 分）", "a": "<p><b>（1）当年产品价值与扩大再生产的前提</b></p><p>Ⅰ：m＝4000×100%＝4000，产品价值＝16000c＋4000v＋4000m＝<b>24000</b>；<br>Ⅱ：m＝3000×100%＝3000，产品价值＝6000c＋3000v＋3000m＝<b>12000</b>；<br>社会总产品价值＝24000＋12000＝<b>36000</b>。</p><p>扩大再生产的前提是 Ⅰ(v+m) ＞ Ⅱc。这里 Ⅰ(v+m)＝4000＋4000＝8000，Ⅱc＝6000，8000＞6000，<b>可以进行扩大再生产</b>，多出的 2000 就是第Ⅰ部类可用于追加的生产资料。</p><p><b>（2）Ⅰ部类的积累</b></p><p>积累量＝4000×50%＝2000；按 4:1 分配：Δc＝2000×4/5＝<b>1600</b>，Δv＝2000×1/5＝<b>400</b>；<br>资本家个人消费 m/x＝4000－2000＝<b>2000</b>；<br>Ⅰ(v+Δv+m/x)＝4000＋400＋2000＝<b>6400</b>。</p><p><b>（3）Ⅱ部类的积累（平衡条件 Ⅰ(v+Δv+m/x)＝Ⅱ(c+Δc)）</b></p><p>Ⅱc＋Δc＝6400 ⇒ Δc＝6400－6000＝<b>400</b>；<br>按 2:1 分配：Δv＝400÷2＝<b>200</b>；<br>Ⅱ部类积累量＝400＋200＝<b>600</b>，个人消费 m/x＝3000－600＝2400。</p><p>验算第二个条件：Ⅱ(v+Δv+m/x)＝3000＋200＋2400＝5600，而 Ⅰ(v+Δv+m/x)＋Ⅱ(v+Δv+m/x)＝6400＋5600＝12000＝Ⅱ(c+v+m)，平衡成立。</p><p><b>（4）下一年</b></p><p>Ⅰ：17600c＋4400v，m＝4400，产品价值＝26400；<br>Ⅱ：6400c＋3200v，m＝3200，产品价值＝12800；<br>社会总产品价值＝<b>39200</b>（比上年增加 3200，正好等于两大部类的积累总额 2000＋600 用于追加后带来的增殖）。</p><p class='kp'>评分：第（1）问 6 分＝两个部类产品价值各 2 分＋前提式与判断 2 分；第（2）问 6 分＝积累量 2 分、Δc 与 Δv 各 1 分、m/x 与Ⅰ(v+Δv+m/x) 各 1 分；第（3）问 6 分＝平衡式 2 分、Δc 1 分、Δv 1 分、积累量 1 分、验算 1 分；第（4）问 2 分。式子写对但算错，只扣该步的分。</p><p class='kp'>考试提醒：若题目额外给出“c 中固定资本占一半、使用年限 5 年、当年更新 1/5”，要先用 c×50%÷5 算出当年折旧额，把它计入 c 的转移部分再算产品价值；折旧费不参与积累，只作为补偿基金留在本部类。</p>"}]}], "note": "本卷按 21—22 年 A 卷结构编写，内容取自你的八份课件、两份补充和期末重点。第4章按要求未纳入。真卷的客观题可能是填空也可能是单选＋多选，考前跟老师或学委确认一句。"};
 
 /* ============ 存储 ============ */
 const KEY='pe_memory_v2';
@@ -380,7 +365,8 @@ function renderHome(){
   });
 
   h+='<div class="sec-t">其它</div>';
-  h+='<button class="btn btn-ghost btn-sm" id="goList">看全部知识点清单</button>';
+  h+='<button class="btn btn-ghost btn-sm" id="goExam">做一份模拟卷（21 题，含答案）</button>';
+  h+='<button class="btn btn-ghost btn-sm mt10" id="goList">看全部知识点清单</button>';
   h+='<button class="btn btn-ghost btn-sm mt10" id="reset">清空进度，重新开始</button>';
 
   $('app').innerHTML=h;
@@ -388,6 +374,7 @@ function renderHome(){
   document.querySelectorAll('.tiercard').forEach(el=>{
     el.onclick=()=>{ const ch=el.getAttribute('data-ch'); startSession(d=>d.ch===ch,ch); };
   });
+  $('goExam').onclick=()=>{ location.hash='#/exam'; };
   $('goList').onclick=()=>{ location.hash='#/list'; };
   $('reset').onclick=()=>{
     if(!confirm('清空全部进度？这次操作不能撤销。')) return;
@@ -498,6 +485,30 @@ function renderList(){
   setHead('全部知识点','',Math.round(masteredAll()/TOTAL*100));
 }
 
+/* ============ 模拟卷 ============ */
+function renderExam(){
+  let h='';
+  h+='<div class="eqhead">';
+  h+='<h1>'+EXAM.title+'</h1>';
+  h+='<p class="eqsub">'+EXAM.sub+'</p>';
+  h+='<p class="eqtip">'+EXAM.tip+'</p>';
+  h+='</div>';
+  let total=0;
+  EXAM.sections.forEach(sec=>{
+    h+='<div class="sec-t">'+sec.t+'</div>';
+    sec.qs.forEach((it,i)=>{
+      total++;
+      h+='<details class="eq"><summary><span class="qno">'+(i+1)+'</span><span>'+it.q+'</span></summary>';
+      h+='<div class="body ans">'+it.a+'</div></details>';
+    });
+  });
+  h+='<div class="eqnote">'+EXAM.note+'</div>';
+  h+='<button class="btn btn-ghost btn-sm mt10" id="home4">回首页</button>';
+  $('app').innerHTML=h;
+  $('home4').onclick=()=>{ location.hash='#/home'; };
+  setHead('模拟卷 ' + total + ' 题','',Math.round(masteredAll()/TOTAL*100));
+}
+
 /* ============ 主题与刷新 ============ */
 const TKEY='pe_theme_v1';
 const ICO_MOON='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
@@ -530,6 +541,7 @@ function route(){
   if(k.indexOf('#/study')===0) renderStudy();
   else if(k.indexOf('#/done')===0) renderDone();
   else if(k.indexOf('#/list')===0) renderList();
+  else if(k.indexOf('#/exam')===0) renderExam();
   else renderHome();
   window.scrollTo(0,0);
 }
